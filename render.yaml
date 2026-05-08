@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: wallace-executive-car-service
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: ADMIN_PASSWORD
+        generateValue: false
+        value: wallace2026
+      - key: NODE_ENV
+        value: production

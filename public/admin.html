@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Wallace Executive</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold-light:#E8CC7A;--gold-dark:#9A7A30;
+  --black:#0A0A0A;--charcoal:#151515;--dark:#1E1E1E;
+  --card:#252525;--white:#F5F5F0;--muted:#888;
+  --green:#66BB6A;--red:#EF5350;--blue:#42A5F5;--orange:#FFA726;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);min-height:100vh;}
+
+/* LOGIN */
+#loginScreen{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:var(--black);
+  background-image:radial-gradient(ellipse 60% 50% at 50% 100%,rgba(201,168,76,0.1) 0%,transparent 70%);
+}
+.login-box{
+  background:var(--card);border:1px solid rgba(201,168,76,0.2);
+  border-radius:16px;padding:52px 48px;width:100%;max-width:400px;
+  text-align:center;
+}
+.login-logo{
+  font-family:'Playfair Display',serif;
+  font-size:24px;color:var(--gold);margin-bottom:8px;
+}
+.login-sub{font-size:13px;color:var(--muted);margin-bottom:36px;letter-spacing:1px;}
+.login-box input{
+  width:100%;background:var(--dark);border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px;padding:14px 16px;color:var(--white);
+  font-family:'Inter',sans-serif;font-size:14px;margin-bottom:16px;
+  outline:none;transition:border-color 0.2s;text-align:center;letter-spacing:2px;
+}
+.login-box input:focus{border-color:rgba(201,168,76,0.5);}
+.login-btn{
+  width:100%;background:var(--gold);color:var(--black);
+  border:none;padding:14px;border-radius:6px;
+  font-family:'Inter',sans-serif;font-size:13px;
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:background 0.2s;
+}
+.login-btn:hover{background:var(--gold-light);}
+.login-error{
+  color:var(--red);font-size:13px;margin-top:12px;display:none;
+}
+
+/* DASHBOARD */
+#dashboard{display:none;}
+
+/* TOP BAR */
+.topbar{
+  background:var(--charcoal);border-bottom:1px solid rgba(201,168,76,0.15);
+  padding:0 32px;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:10;
+}
+.topbar-logo{
+  font-family:'Playfair Display',serif;
+  font-size:18px;color:var(--gold);
+}
+.topbar-right{display:flex;align-items:center;gap:16px;}
+.topbar-right span{font-size:13px;color:var(--muted);}
+.logout-btn{
+  background:none;border:1px solid rgba(255,255,255,0.1);
+  color:var(--muted);padding:7px 16px;border-radius:4px;
+  font-size:12px;cursor:pointer;transition:border-color 0.2s;font-family:'Inter',sans-serif;
+}
+.logout-btn:hover{border-color:var(--red);color:var(--red);}
+
+.main{padding:32px;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:32px;}
+.stat-card{
+  background:var(--card);border-radius:10px;padding:20px;
+  border:1px solid rgba(255,255,255,0.05);
+}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:36px;line-height:1;margin-bottom:6px;
+}
+.stat-lbl{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+
+/* FILTER BAR */
+.filter-bar{
+  display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;align-items:center;
+}
+.filter-btn{
+  background:var(--card);border:1px solid rgba(255,255,255,0.08);
+  color:var(--muted);padding:8px 18px;border-radius:20px;
+  font-size:12px;font-weight:500;letter-spacing:1px;
+  cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif;
+}
+.filter-btn:hover{border-color:rgba(201,168,76,0.3);color:var(--white);}
+.filter-btn.active{
+  background:rgba(201,168,76,0.12);border-color:var(--gold);color:var(--gold);
+}
+.refresh-btn{
+  margin-left:auto;background:none;border:1px solid rgba(255,255,255,0.1);
+  color:var(--muted);padding:8px 16px;border-radius:6px;
+  font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;
+  transition:border-color 0.2s;
+}
+.refresh-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+/* BOOKINGS TABLE */
+.table-wrap{
+  background:var(--card);border-radius:12px;
+  border:1px solid rgba(255,255,255,0.05);overflow:hidden;
+}
+.table-header{
+  display:grid;
+  grid-template-columns:110px 90px 80px 1fr 1fr 120px 110px 100px;
+  padding:14px 20px;
+  background:rgba(201,168,76,0.08);
+  border-bottom:1px solid rgba(201,168,76,0.15);
+  gap:12px;
+}
+.th{
+  font-size:10px;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--gold);
+}
+.booking-row{
+  display:grid;
+  grid-template-columns:110px 90px 80px 1fr 1fr 120px 110px 100px;
+  padding:16px 20px;gap:12px;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  align-items:center;cursor:pointer;
+  transition:background 0.15s;
+}
+.booking-row:last-child{border-bottom:none;}
+.booking-row:hover{background:rgba(255,255,255,0.02);}
+.cell{font-size:13px;color:rgba(245,245,240,0.8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cell.code{color:var(--gold);font-weight:600;font-size:12px;letter-spacing:1px;}
+.cell.name{font-weight:500;color:var(--white);}
+
+/* Status badges */
+.badge{
+  display:inline-block;padding:3px 10px;border-radius:12px;
+  font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+}
+.badge-pending{background:rgba(255,167,38,0.15);color:var(--orange);border:1px solid rgba(255,167,38,0.3);}
+.badge-confirmed{background:rgba(66,165,245,0.15);color:var(--blue);border:1px solid rgba(66,165,245,0.3);}
+.badge-completed{background:rgba(102,187,106,0.15);color:var(--green);border:1px solid rgba(102,187,106,0.3);}
+.badge-cancelled{background:rgba(239,83,80,0.15);color:var(--red);border:1px solid rgba(239,83,80,0.3);}
+
+.no-results{
+  text-align:center;padding:60px;color:var(--muted);font-size:15px;
+}
+
+/* MODAL */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.75);z-index:100;
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--dark);border:1px solid rgba(201,168,76,0.2);
+  border-radius:16px;padding:40px;width:100%;max-width:600px;
+  max-height:90vh;overflow-y:auto;
+  position:relative;
+}
+.modal-close{
+  position:absolute;top:20px;right:20px;
+  background:none;border:none;color:var(--muted);
+  font-size:22px;cursor:pointer;transition:color 0.2s;
+}
+.modal-close:hover{color:var(--white);}
+.modal-code{
+  font-family:'Playfair Display',serif;
+  font-size:28px;color:var(--gold);margin-bottom:4px;
+}
+.modal-service{font-size:13px;color:var(--muted);letter-spacing:1px;margin-bottom:24px;}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
+.detail-item{}
+.detail-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.detail-value{font-size:14px;color:var(--white);}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.06);}
+.action-btn{
+  flex:1;min-width:120px;padding:12px;border-radius:6px;
+  border:none;font-family:'Inter',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;cursor:pointer;transition:opacity 0.2s;
+}
+.action-btn:hover{opacity:.85;}
+.btn-confirm{background:var(--blue);color:var(--white);}
+.btn-complete{background:var(--green);color:var(--white);}
+.btn-cancel{background:var(--red);color:var(--white);}
+.notes-area{
+  width:100%;background:var(--card);border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px;padding:12px;color:var(--white);
+  font-family:'Inter',sans-serif;font-size:14px;
+  resize:vertical;min-height:70px;margin-top:16px;outline:none;
+}
+.notes-area:focus{border-color:rgba(201,168,76,0.4);}
+
+/* SERVICE LABELS */
+const SVC = {};
+
+@media(max-width:1100px){
+  .stats{grid-template-columns:repeat(3,1fr);}
+  .table-header,.booking-row{grid-template-columns:100px 80px 70px 1fr 100px 90px;}
+  .th:nth-child(5),.cell:nth-child(5),.th:nth-child(8),.cell:nth-child(8){display:none;}
+}
+@media(max-width:768px){
+  .main{padding:16px;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .table-header,.booking-row{grid-template-columns:90px 1fr 90px 80px;}
+  .th:nth-child(2),.cell:nth-child(2),
+  .th:nth-child(3),.cell:nth-child(3),
+  .th:nth-child(5),.cell:nth-child(5),
+  .th:nth-child(7),.cell:nth-child(7),
+  .th:nth-child(8),.cell:nth-child(8){display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">Wallace Executive</div>
+    <div class="login-sub">Admin Dashboard</div>
+    <input type="password" id="passwordInput" placeholder="Enter password" onkeydown="if(event.key==='Enter')login()">
+    <button class="login-btn" onclick="login()">Sign In</button>
+    <div class="login-error" id="loginError">Incorrect password</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="topbar">
+    <div class="topbar-logo">Wallace Executive — Admin</div>
+    <div class="topbar-right">
+      <span id="lastUpdated">–</span>
+      <button class="logout-btn" onclick="logout()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- Stats -->
+    <div class="stats" id="statsGrid">
+      <div class="stat-card"><div class="stat-num" id="s-total" style="color:var(--white)">–</div><div class="stat-lbl">Total Bookings</div></div>
+      <div class="stat-card"><div class="stat-num" id="s-pending" style="color:var(--orange)">–</div><div class="stat-lbl">Pending</div></div>
+      <div class="stat-card"><div class="stat-num" id="s-confirmed" style="color:var(--blue)">–</div><div class="stat-lbl">Confirmed</div></div>
+      <div class="stat-card"><div class="stat-num" id="s-completed" style="color:var(--green)">–</div><div class="stat-lbl">Completed</div></div>
+      <div class="stat-card"><div class="stat-num" id="s-today" style="color:var(--gold)">–</div><div class="stat-lbl">Today</div></div>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+      <button class="filter-btn" onclick="setFilter('pending',this)">Pending</button>
+      <button class="filter-btn" onclick="setFilter('confirmed',this)">Confirmed</button>
+      <button class="filter-btn" onclick="setFilter('completed',this)">Completed</button>
+      <button class="filter-btn" onclick="setFilter('cancelled',this)">Cancelled</button>
+      <button class="refresh-btn" onclick="loadData()">↺ Refresh</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="th">Code</div>
+        <div class="th">Date</div>
+        <div class="th">Time</div>
+        <div class="th">Client</div>
+        <div class="th">Pickup</div>
+        <div class="th">Service</div>
+        <div class="th">Estimate</div>
+        <div class="th">Status</div>
+      </div>
+      <div id="bookingsList"><div class="no-results">Loading…</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-code" id="m-code">–</div>
+    <div class="modal-service" id="m-service">–</div>
+    <div class="detail-grid" id="m-details"></div>
+    <textarea class="notes-area" id="m-notes" placeholder="Add notes (optional)…"></textarea>
+    <div class="modal-actions" id="m-actions"></div>
+  </div>
+</div>
+
+<script>
+const SVC_LABELS = {
+  airport:'Airport Transfer',hourly:'Hourly Service',
+  corporate:'Corporate Full Day',event:'Special Event',
+  wedding:'Wedding / Formal',entertainment:'Entertainment / Studio',
+};
+
+const STATUS_BADGE = {
+  pending:'badge-pending',confirmed:'badge-confirmed',
+  completed:'badge-completed',cancelled:'badge-cancelled',
+};
+
+let authToken = null;
+let currentFilter = 'all';
+let currentBooking = null;
+
+// ── Auth ────────────────────────────────────────────────────────────────────
+async function login() {
+  const pw = document.getElementById('passwordInput').value;
+  const res = await fetch('/api/admin/login', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({password:pw})
+  });
+  if (res.ok) {
+    const data = await res.json();
+    authToken = data.token;
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    loadData();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+
+function logout() {
+  authToken = null;
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('passwordInput').value = '';
+}
+
+// ── Data ────────────────────────────────────────────────────────────────────
+async function loadData() {
+  await Promise.all([loadStats(), loadBookings()]);
+  document.getElementById('lastUpdated').textContent =
+    'Updated ' + new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+}
+
+async function loadStats() {
+  const res = await fetch('/api/admin/stats', {headers:{Authorization:authToken}});
+  if (!res.ok) return;
+  const s = await res.json();
+  document.getElementById('s-total').textContent = s.total;
+  document.getElementById('s-pending').textContent = s.pending;
+  document.getElementById('s-confirmed').textContent = s.confirmed;
+  document.getElementById('s-completed').textContent = s.completed;
+  document.getElementById('s-today').textContent = s.today;
+}
+
+async function loadBookings() {
+  const res = await fetch(`/api/admin/bookings?status=${currentFilter}`, {
+    headers:{Authorization:authToken}
+  });
+  if (!res.ok) return;
+  const bookings = await res.json();
+  renderBookings(bookings);
+}
+
+function setFilter(status, btn) {
+  currentFilter = status;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  loadBookings();
+}
+
+// ── Render ───────────────────────────────────────────────────────────────────
+function renderBookings(list) {
+  const el = document.getElementById('bookingsList');
+  if (!list.length) {
+    el.innerHTML = '<div class="no-results">No bookings found</div>';
+    return;
+  }
+  el.innerHTML = list.map(b => `
+    <div class="booking-row" onclick="openModal(${b.id})">
+      <div class="cell code">${b.confirmation_code}</div>
+      <div class="cell">${fmtDate(b.pickup_date)}</div>
+      <div class="cell">${b.pickup_time}</div>
+      <div class="cell name">${esc(b.client_name)}</div>
+      <div class="cell">${esc(b.pickup_address)}</div>
+      <div class="cell">${SVC_LABELS[b.service_type] || b.service_type}</div>
+      <div class="cell" style="color:var(--gold)">${esc(b.estimated_price || '–')}</div>
+      <div class="cell"><span class="badge ${STATUS_BADGE[b.status] || ''}">${b.status}</span></div>
+    </div>
+  `).join('');
+}
+
+// ── Modal ────────────────────────────────────────────────────────────────────
+async function openModal(id) {
+  const res = await fetch(`/api/admin/bookings?status=all`, {headers:{Authorization:authToken}});
+  const list = await res.json();
+  const b = list.find(x => x.id === id);
+  if (!b) return;
+  currentBooking = b;
+
+  document.getElementById('m-code').textContent = b.confirmation_code;
+  document.getElementById('m-service').textContent =
+    (SVC_LABELS[b.service_type] || b.service_type) + ' · ' + fmtDate(b.pickup_date) + ' at ' + b.pickup_time;
+
+  document.getElementById('m-details').innerHTML = `
+    ${det('Client Name', b.client_name)}
+    ${det('Phone', b.client_phone)}
+    ${det('Email', b.client_email)}
+    ${det('Passengers', b.passengers)}
+    ${det('Pickup', b.pickup_address)}
+    ${det('Drop-off', b.dropoff_address)}
+    ${b.flight_number ? det('Flight #', b.flight_number) : ''}
+    ${det('Estimate', b.estimated_price || '–')}
+    ${det('Status', `<span class="badge ${STATUS_BADGE[b.status]||''}">${b.status}</span>`)}
+    ${det('Booked', new Date(b.created_at).toLocaleString())}
+    ${b.special_requests ? det('Requests', b.special_requests) : ''}
+    ${b.notes ? det('Notes', b.notes) : ''}
+  `;
+
+  document.getElementById('m-notes').value = b.notes || '';
+
+  const actions = document.getElementById('m-actions');
+  actions.innerHTML = '';
+  if (b.status === 'pending') {
+    actions.innerHTML += `<button class="action-btn btn-confirm" onclick="updateStatus('confirmed')">✓ Confirm</button>`;
+    actions.innerHTML += `<button class="action-btn btn-cancel" onclick="updateStatus('cancelled')">✕ Cancel</button>`;
+  }
+  if (b.status === 'confirmed') {
+    actions.innerHTML += `<button class="action-btn btn-complete" onclick="updateStatus('completed')">✓ Mark Complete</button>`;
+    actions.innerHTML += `<button class="action-btn btn-cancel" onclick="updateStatus('cancelled')">✕ Cancel</button>`;
+  }
+  if (b.status === 'cancelled' || b.status === 'completed') {
+    actions.innerHTML = `<span style="font-size:13px;color:var(--muted);">No actions available</span>`;
+  }
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+async function updateStatus(status) {
+  if (!currentBooking) return;
+  const notes = document.getElementById('m-notes').value;
+  await fetch(`/api/admin/bookings/${currentBooking.id}`, {
+    method:'PATCH',
+    headers:{'Content-Type':'application/json',Authorization:authToken},
+    body:JSON.stringify({status,notes})
+  });
+  closeModal();
+  loadData();
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  currentBooking = null;
+}
+
+// ── Helpers ──────────────────────────────────────────────────────────────────
+function det(label, value) {
+  return `<div class="detail-item"><div class="detail-label">${label}</div><div class="detail-value">${value}</div></div>`;
+}
+
+function fmtDate(d) {
+  if (!d) return '–';
+  const [y,m,day] = d.split('-');
+  return `${m}/${day}/${y}`;
+}
+
+function esc(s) {
+  if (!s) return '–';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// Enter key on password
+document.getElementById('passwordInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') login();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wallace Executive Car Service — Los Angeles</title>
+<meta name="description" content="Premium chauffeured car service in Los Angeles. Airport transfers, corporate, events. 30 years of experience. Book online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8CC7A;
+  --gold-dark: #9A7A30;
+  --black: #0A0A0A;
+  --charcoal: #151515;
+  --dark: #1E1E1E;
+  --card: #252525;
+  --white: #F5F5F0;
+  --muted: #888;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 5%;height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(10,10,10,0.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,168,76,0.15);
+  transition:background 0.3s;
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:20px;color:var(--gold);letter-spacing:1px;
+  text-decoration:none;
+}
+.nav-logo span{color:var(--white);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{
+  background:var(--gold);color:var(--black);
+  padding:10px 24px;border-radius:3px;
+  font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  text-decoration:none;transition:background 0.2s;
+}
+.nav-cta:hover{background:var(--gold-light);}
+.nav-mobile-btn{display:none;background:none;border:none;cursor:pointer;padding:4px;}
+.nav-mobile-btn span{display:block;width:24px;height:2px;background:var(--white);margin:5px 0;transition:0.3s;}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:100px 5% 80px;
+  background:var(--black);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(201,168,76,0.13) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 40% at 15% 30%, rgba(201,168,76,0.05) 0%, transparent 60%);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  border:1px solid rgba(201,168,76,0.3);
+  color:var(--gold);font-size:11px;font-weight:500;
+  letter-spacing:3px;text-transform:uppercase;
+  padding:8px 20px;border-radius:2px;margin-bottom:36px;
+  background:rgba(201,168,76,0.06);
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';width:20px;height:1px;background:var(--gold-dark);
+}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,9vw,110px);
+  font-weight:900;line-height:.95;
+  margin-bottom:28px;
+  background:linear-gradient(135deg,var(--white) 0%,var(--gold-light) 55%,var(--gold) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(16px,2vw,20px);
+  font-weight:300;color:rgba(245,245,240,0.6);
+  max-width:560px;line-height:1.7;margin-bottom:48px;
+}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+.btn-primary{
+  background:var(--gold);color:var(--black);
+  padding:16px 40px;border-radius:3px;text-decoration:none;
+  font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  transition:background 0.2s,transform 0.2s;
+}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-secondary{
+  border:1px solid rgba(201,168,76,0.4);color:var(--gold);
+  padding:16px 40px;border-radius:3px;text-decoration:none;
+  font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase;
+  transition:border-color 0.2s,background 0.2s;
+}
+.btn-secondary:hover{border-color:var(--gold);background:rgba(201,168,76,0.08);}
+.hero-proof{
+  margin-top:72px;
+  display:flex;gap:60px;justify-content:center;flex-wrap:wrap;
+}
+.proof-item{text-align:center;}
+.proof-num{
+  font-family:'Playfair Display',serif;
+  font-size:44px;color:var(--gold);display:block;line-height:1;
+}
+.proof-label{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-top:6px;display:block;
+}
+.divider{
+  width:48px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:60px auto;
+}
+
+/* ── SERVICES ── */
+#services{padding:100px 5%;background:var(--charcoal);}
+.section-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,5vw,56px);font-weight:700;
+  line-height:1.1;margin-bottom:60px;
+}
+.section-title span{color:var(--gold);}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  max-width:1200px;
+}
+.service-card{
+  background:var(--card);border:1px solid rgba(255,255,255,0.05);
+  border-radius:12px;padding:36px 28px;
+  position:relative;overflow:hidden;
+  transition:border-color 0.3s,transform 0.3s;cursor:default;
+}
+.service-card:hover{border-color:rgba(201,168,76,0.3);transform:translateY(-6px);}
+.service-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.service-card:hover::after{opacity:1;}
+.svc-icon{font-size:36px;margin-bottom:20px;}
+.svc-title{font-size:17px;font-weight:700;margin-bottom:10px;letter-spacing:.3px;}
+.svc-desc{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px;}
+.svc-price{
+  font-family:'Playfair Display',serif;
+  font-size:22px;color:var(--gold);
+}
+.svc-price span{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);font-weight:400;}
+
+/* ── ABOUT ── */
+#about{
+  padding:100px 5%;background:var(--black);
+  display:flex;align-items:center;gap:80px;flex-wrap:wrap;
+}
+.about-text{flex:1;min-width:300px;}
+.about-visual{
+  flex:0 0 420px;
+  background:var(--card);border-radius:16px;
+  border:1px solid rgba(201,168,76,0.15);
+  padding:48px 40px;
+  position:relative;overflow:hidden;
+}
+.about-visual::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-dark));
+}
+.about-quote{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-style:italic;
+  color:var(--white);line-height:1.6;margin-bottom:32px;
+}
+.about-attrib{font-size:13px;color:var(--gold);letter-spacing:1px;}
+.about-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;
+}
+.a-stat{background:var(--dark);border-radius:8px;padding:20px;}
+.a-stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:36px;color:var(--gold);line-height:1;
+}
+.a-stat-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+.about-body{font-size:15px;color:rgba(245,245,240,0.7);line-height:1.9;margin-bottom:28px;}
+
+/* ── FLEET ── */
+#fleet{padding:100px 5%;background:var(--charcoal);text-align:center;}
+.fleet-card{
+  background:var(--card);border-radius:16px;
+  border:1px solid rgba(201,168,76,0.2);
+  max-width:900px;margin:0 auto;
+  padding:60px 48px;
+  position:relative;overflow:hidden;
+}
+.fleet-badge{
+  display:inline-block;
+  background:rgba(201,168,76,0.12);
+  border:1px solid rgba(201,168,76,0.3);
+  color:var(--gold);font-size:11px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:6px 18px;border-radius:20px;margin-bottom:24px;
+}
+.fleet-car-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,44px);
+  font-weight:700;margin-bottom:8px;
+}
+.fleet-year{font-size:16px;color:var(--gold);letter-spacing:1px;margin-bottom:36px;}
+.fleet-svg{margin:0 auto 40px;display:block;}
+.fleet-specs{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:rgba(255,255,255,0.06);
+  border-radius:8px;overflow:hidden;margin-bottom:32px;
+}
+.fleet-spec{
+  background:var(--dark);padding:20px 16px;
+}
+.fleet-spec-val{font-size:20px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.fleet-spec-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.fleet-features{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+}
+.feat-tag{
+  background:rgba(201,168,76,0.08);
+  border:1px solid rgba(201,168,76,0.2);
+  color:rgba(245,245,240,0.7);
+  font-size:12px;padding:6px 14px;border-radius:20px;
+}
+
+/* ── BOOKING ── */
+#booking{padding:100px 5%;background:var(--black);}
+.booking-wrap{
+  display:grid;grid-template-columns:1fr 1.5fr;
+  gap:60px;max-width:1200px;align-items:start;
+}
+.booking-info{padding-top:8px;}
+.booking-info p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:32px;}
+.contact-lines{display:flex;flex-direction:column;gap:16px;}
+.contact-line{display:flex;align-items:center;gap:14px;}
+.contact-line .icon{
+  width:40px;height:40px;
+  background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.contact-line .text{font-size:15px;color:var(--white);}
+.contact-line .sub{font-size:12px;color:var(--muted);}
+
+/* ── FORM ── */
+.booking-form{
+  background:var(--card);border-radius:16px;
+  border:1px solid rgba(255,255,255,0.06);
+  padding:40px;
+}
+.form-title{
+  font-family:'Playfair Display',serif;
+  font-size:24px;font-weight:700;margin-bottom:8px;
+}
+.form-sub{font-size:13px;color:var(--muted);margin-bottom:32px;}
+
+/* Service type selector */
+.svc-selector{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;margin-bottom:24px;
+}
+.svc-btn{
+  background:var(--dark);border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px;padding:14px 10px;cursor:pointer;
+  text-align:center;transition:all 0.2s;
+}
+.svc-btn:hover{border-color:rgba(201,168,76,0.3);}
+.svc-btn.active{
+  border-color:var(--gold);background:rgba(201,168,76,0.1);
+}
+.svc-btn .s-icon{font-size:22px;margin-bottom:4px;}
+.svc-btn .s-label{font-size:11px;color:var(--muted);letter-spacing:.5px;}
+.svc-btn.active .s-label{color:var(--gold);}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group.full{grid-column:1/-1;}
+.form-group label{
+  font-size:12px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;color:var(--muted);
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  background:var(--dark);border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px;padding:13px 16px;
+  color:var(--white);font-family:'Inter',sans-serif;font-size:14px;
+  transition:border-color 0.2s;outline:none;width:100%;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:rgba(201,168,76,0.5);}
+.form-group input::placeholder,
+.form-group textarea::placeholder{color:#555;}
+.form-group select option{background:var(--dark);}
+.form-group textarea{resize:vertical;min-height:80px;}
+#flight-group{display:none;}
+
+/* Price estimate */
+.price-estimate{
+  background:rgba(201,168,76,0.08);
+  border:1px solid rgba(201,168,76,0.2);
+  border-radius:8px;padding:16px 20px;
+  display:flex;justify-content:space-between;align-items:center;
+  margin:20px 0;
+}
+.pe-label{font-size:13px;color:var(--muted);}
+.pe-price{
+  font-family:'Playfair Display',serif;
+  font-size:28px;color:var(--gold);
+}
+.pe-note{font-size:11px;color:var(--muted);}
+
+.submit-btn{
+  width:100%;background:var(--gold);color:var(--black);
+  border:none;padding:17px;border-radius:6px;
+  font-family:'Inter',sans-serif;font-size:13px;
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:background 0.2s,transform 0.2s;
+  margin-top:20px;
+}
+.submit-btn:hover:not(:disabled){background:var(--gold-light);transform:translateY(-2px);}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;}
+
+/* Success state */
+.booking-success{
+  display:none;text-align:center;padding:40px 20px;
+}
+.success-icon{font-size:56px;margin-bottom:16px;}
+.success-code{
+  font-family:'Playfair Display',serif;
+  font-size:36px;color:var(--gold);
+  letter-spacing:4px;margin:8px 0 4px;
+}
+.success-sub{font-size:14px;color:var(--muted);line-height:1.7;}
+.success-actions{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* ── TESTIMONIALS ── */
+#testimonials{padding:100px 5%;background:var(--charcoal);text-align:center;}
+.testimonials-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;max-width:1100px;margin:0 auto;
+}
+.testi-card{
+  background:var(--card);border-radius:12px;
+  border:1px solid rgba(255,255,255,0.05);
+  padding:32px 28px;text-align:left;
+}
+.stars{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:16px;}
+.testi-text{
+  font-family:'Playfair Display',serif;
+  font-style:italic;font-size:15px;
+  color:rgba(245,245,240,0.8);line-height:1.7;
+  margin-bottom:20px;
+}
+.testi-name{font-size:13px;font-weight:600;color:var(--white);}
+.testi-role{font-size:12px;color:var(--muted);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--charcoal);
+  border-top:1px solid rgba(201,168,76,0.15);
+  padding:60px 5% 40px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:60px;max-width:1200px;margin:0 auto 48px;
+}
+.footer-brand .logo{
+  font-family:'Playfair Display',serif;
+  font-size:22px;color:var(--gold);
+  margin-bottom:16px;display:block;
+}
+.footer-brand p{font-size:14px;color:var(--muted);line-height:1.7;max-width:300px;}
+.footer-col h4{
+  font-size:11px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:20px;
+}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:12px;}
+.footer-col ul li a{
+  font-size:14px;color:var(--muted);text-decoration:none;
+  transition:color 0.2s;
+}
+.footer-col ul li a:hover{color:var(--white);}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.05);
+  padding-top:24px;max-width:1200px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:13px;color:var(--muted);}
+.tcp-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);
+  border-radius:20px;padding:5px 14px;font-size:11px;color:var(--gold);
+  letter-spacing:1px;
+}
+
+/* ── MOBILE NAV MENU ── */
+.mobile-menu{
+  display:none;position:fixed;
+  top:72px;left:0;right:0;bottom:0;
+  background:rgba(10,10,10,0.98);
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:32px;z-index:99;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  font-size:22px;font-family:'Playfair Display',serif;
+  color:var(--white);text-decoration:none;
+  letter-spacing:1px;transition:color 0.2s;
+}
+.mobile-menu a:hover{color:var(--gold);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .booking-wrap{grid-template-columns:1fr;}
+  .fleet-specs{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .nav-mobile-btn{display:block;}
+  .services-grid,.svc-selector,.testimonials-grid{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .about-visual{flex:0 0 auto;width:100%;}
+  .fleet-specs{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-proof{gap:32px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Wallace <span>Executive</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#fleet">Fleet</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book Now</a>
+  <button class="nav-mobile-btn" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#fleet" onclick="toggleMenu()">Fleet</a>
+  <a href="#booking" onclick="toggleMenu()">Book Now</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">Los Angeles · Luxury Transportation</div>
+  <h1>Wallace<br>Executive</h1>
+  <p class="hero-sub">Premium chauffeured car service for Los Angeles' most demanding clients. Airport transfers, corporate, events &amp; more.</p>
+  <div class="hero-btns">
+    <a href="#booking" class="btn-primary">Reserve Your Ride</a>
+    <a href="#services" class="btn-secondary">Our Services</a>
+  </div>
+  <div class="hero-proof">
+    <div class="proof-item">
+      <span class="proof-num">30</span>
+      <span class="proof-label">Years Experience</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">5★</span>
+      <span class="proof-label">Service Standard</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">24/7</span>
+      <span class="proof-label">Available</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">TCP</span>
+      <span class="proof-label">CA Licensed</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Offer</div>
+  <div class="section-title">Every Occasion.<br><span>Perfectly Chauffeured.</span></div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="svc-icon">✈️</div>
+      <div class="svc-title">Airport Transfers</div>
+      <div class="svc-desc">LAX, BUR, LGB, SNA — seamless pickups and drop-offs with real-time flight tracking so we're always ready when you land.</div>
+      <div class="svc-price">From $120 <span>/ one way</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">🏢</div>
+      <div class="svc-title">Corporate &amp; Executive</div>
+      <div class="svc-desc">All-day corporate accounts, executive commutes, and client entertainment. Invoiced billing available for business accounts.</div>
+      <div class="svc-price">From $150 <span>/ hour</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">🎬</div>
+      <div class="svc-title">Entertainment Industry</div>
+      <div class="svc-desc">Set transport, studio runs, industry events, and talent transportation. Discretion and punctuality guaranteed.</div>
+      <div class="svc-price">From $500 <span>/ half day</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">⭐</div>
+      <div class="svc-title">Award Shows &amp; Events</div>
+      <div class="svc-desc">Oscars, Grammys, Golden Globes, galas. Arrive and depart in the style these events demand.</div>
+      <div class="svc-price">From $600 <span>/ event</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">💍</div>
+      <div class="svc-title">Weddings &amp; Formals</div>
+      <div class="svc-desc">Your most important day deserves the most reliable driver. Coordinated bridal party transportation, fully customized.</div>
+      <div class="svc-price">From $600 <span>/ day</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">🕐</div>
+      <div class="svc-title">Hourly As-Directed</div>
+      <div class="svc-desc">Your personal driver, wherever you need to go. Shopping, meetings, medical appointments, or simply having us on standby.</div>
+      <div class="svc-price">From $120 <span>/ hour</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text">
+    <div class="section-label">Meet Your Driver</div>
+    <div class="section-title" style="margin-bottom:28px;">Mr. Mike Wallace.<br><span>30 Years of Trust.</span></div>
+    <p class="about-body">In luxury transportation, the driver is the brand. When you book Wallace Executive, you're booking a professional with three decades of experience navigating Los Angeles — every freeway, every shortcut, every back road.</p>
+    <p class="about-body">Mr. Wallace has served executives, celebrities, athletes, and families across Southern California with the same commitment: arrive on time, every time, in absolute comfort.</p>
+    <p class="about-body">California TCP Licensed · Fully Insured · Immaculate record · Professional attire · Discretion guaranteed.</p>
+    <a href="#booking" class="btn-primary" style="display:inline-block;margin-top:16px;">Book With Mike</a>
+  </div>
+  <div class="about-visual">
+    <div class="about-quote">"Your time is valuable. My job is to make every minute in that car feel like it belongs to you."</div>
+    <div class="about-attrib">— Mike Wallace, Owner &amp; Operator</div>
+    <div class="about-stats">
+      <div class="a-stat">
+        <div class="a-stat-num">30+</div>
+        <div class="a-stat-lbl">Years Driving</div>
+      </div>
+      <div class="a-stat">
+        <div class="a-stat-num">100%</div>
+        <div class="a-stat-lbl">On-Time Rate</div>
+      </div>
+      <div class="a-stat">
+        <div class="a-stat-num">TCP</div>
+        <div class="a-stat-lbl">CA Licensed</div>
+      </div>
+      <div class="a-stat">
+        <div class="a-stat-num">24/7</div>
+        <div class="a-stat-lbl">Available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section id="fleet">
+  <div class="section-label">The Vehicle</div>
+  <div class="section-title" style="margin-bottom:48px;">Your <span>Chariot</span> Awaits</div>
+  <div class="fleet-card">
+    <div class="fleet-badge">Flagship Vehicle</div>
+    <div class="fleet-car-name">Cadillac Escalade ESV Platinum</div>
+    <div class="fleet-year">2025 Model · Black Raven</div>
+    <!-- SVG Escalade -->
+    <svg class="fleet-svg" viewBox="0 0 600 200" width="520" style="max-width:100%;">
+      <defs>
+        <linearGradient id="bg2" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#3a3a3a"/>
+          <stop offset="100%" style="stop-color:#080808"/>
+        </linearGradient>
+        <linearGradient id="win2" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#1a2535"/>
+          <stop offset="100%" style="stop-color:#080f18"/>
+        </linearGradient>
+        <linearGradient id="gold2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#9A7A30"/>
+          <stop offset="50%" style="stop-color:#C9A84C"/>
+          <stop offset="100%" style="stop-color:#9A7A30"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <ellipse cx="300" cy="185" rx="270" ry="10" fill="rgba(0,0,0,0.6)"/>
+      <path d="M55,140 L55,95 Q57,90 68,80 L140,58 Q180,46 225,44 L375,44 Q420,44 460,58 L532,80 Q543,90 545,95 L545,140 Z" fill="url(#bg2)" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+      <path d="M140,58 L175,35 Q210,24 250,21 L350,21 Q390,24 425,35 L460,58 Z" fill="#181818" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+      <path d="M152,56 L182,37 L225,27 L265,24 L265,56 Z" fill="url(#win2)" stroke="rgba(100,160,220,0.2)" stroke-width="1"/>
+      <path d="M270,24 L330,24 L330,56 L270,56 Z" fill="url(#win2)" stroke="rgba(100,160,220,0.2)" stroke-width="1"/>
+      <path d="M335,24 L375,27 L418,37 L448,56 L335,56 Z" fill="url(#win2)" stroke="rgba(100,160,220,0.2)" stroke-width="1"/>
+      <path d="M55,108 L545,108" stroke="url(#gold2)" stroke-width="2" opacity="0.5"/>
+      <circle cx="148" cy="152" r="30" fill="#0d0d0d" stroke="#2a2a2a" stroke-width="2.5"/>
+      <circle cx="148" cy="152" r="22" fill="#161616" stroke="rgba(201,168,76,0.6)" stroke-width="2"/>
+      <circle cx="148" cy="152" r="9" fill="#C9A84C" opacity="0.8" filter="url(#glow)"/>
+      <circle cx="452" cy="152" r="30" fill="#0d0d0d" stroke="#2a2a2a" stroke-width="2.5"/>
+      <circle cx="452" cy="152" r="22" fill="#161616" stroke="rgba(201,168,76,0.6)" stroke-width="2"/>
+      <circle cx="452" cy="152" r="9" fill="#C9A84C" opacity="0.8" filter="url(#glow)"/>
+      <rect x="536" y="90" width="12" height="18" rx="3" fill="rgba(255,230,100,0.8)" filter="url(#glow)"/>
+      <rect x="52" y="90" width="10" height="18" rx="3" fill="rgba(220,50,50,0.7)"/>
+      <rect x="530" y="112" width="18" height="24" rx="3" fill="#111" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+      <line x1="538" y1="112" x2="538" y2="136" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+      <line x1="543" y1="112" x2="543" y2="136" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+    </svg>
+    <div class="fleet-specs">
+      <div class="fleet-spec"><div class="fleet-spec-val">6.2L V8</div><div class="fleet-spec-lbl">Engine</div></div>
+      <div class="fleet-spec"><div class="fleet-spec-val">420 hp</div><div class="fleet-spec-lbl">Power</div></div>
+      <div class="fleet-spec"><div class="fleet-spec-val">ESV</div><div class="fleet-spec-lbl">Extended WB</div></div>
+      <div class="fleet-spec"><div class="fleet-spec-val">AKG 36</div><div class="fleet-spec-lbl">Speaker Audio</div></div>
+    </div>
+    <div class="fleet-features">
+      <span class="feat-tag">Massaging Rear Seats</span>
+      <span class="feat-tag">35" Curved OLED Display</span>
+      <span class="feat-tag">Active Noise Cancellation</span>
+      <span class="feat-tag">Rear Climate Control</span>
+      <span class="feat-tag">USB-C &amp; Wireless Charging</span>
+      <span class="feat-tag">Privacy Glass</span>
+      <span class="feat-tag">Wi-Fi Hotspot</span>
+      <span class="feat-tag">Night Vision</span>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-wrap">
+    <div class="booking-info">
+      <div class="section-label">Reservations</div>
+      <div class="section-title" style="margin-bottom:24px;">Reserve<br><span>Your Ride</span></div>
+      <p>Fill out the form and we'll confirm your booking within 1 hour. For immediate assistance or same-day bookings, call or text directly.</p>
+      <div class="contact-lines">
+        <div class="contact-line">
+          <div class="icon">📞</div>
+          <div>
+            <div class="text">(XXX) XXX-XXXX</div>
+            <div class="sub">Call or text — 24/7</div>
+          </div>
+        </div>
+        <div class="contact-line">
+          <div class="icon">✉️</div>
+          <div>
+            <div class="text">mike@wallaceexecutive.com</div>
+            <div class="sub">Response within 1 hour</div>
+          </div>
+        </div>
+        <div class="contact-line">
+          <div class="icon">📍</div>
+          <div>
+            <div class="text">Los Angeles, California</div>
+            <div class="sub">Serving greater LA, OC &amp; SFV</div>
+          </div>
+        </div>
+        <div class="contact-line">
+          <div class="icon">🏛️</div>
+          <div>
+            <div class="text">California TCP Licensed</div>
+            <div class="sub">Fully insured · CPUC compliant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THE FORM -->
+    <div class="booking-form">
+      <div id="form-view">
+        <div class="form-title">Book Your Ride</div>
+        <div class="form-sub">All fields marked * are required. Confirmation sent immediately.</div>
+
+        <!-- Service type -->
+        <div class="svc-selector" id="svcSelector">
+          <div class="svc-btn active" data-type="airport" onclick="selectService(this,'airport')">
+            <div class="s-icon">✈️</div><div class="s-label">Airport</div>
+          </div>
+          <div class="svc-btn" data-type="hourly" onclick="selectService(this,'hourly')">
+            <div class="s-icon">🕐</div><div class="s-label">Hourly</div>
+          </div>
+          <div class="svc-btn" data-type="corporate" onclick="selectService(this,'corporate')">
+            <div class="s-icon">🏢</div><div class="s-label">Corporate</div>
+          </div>
+          <div class="svc-btn" data-type="event" onclick="selectService(this,'event')">
+            <div class="s-icon">⭐</div><div class="s-label">Event</div>
+          </div>
+          <div class="svc-btn" data-type="wedding" onclick="selectService(this,'wedding')">
+            <div class="s-icon">💍</div><div class="s-label">Wedding</div>
+          </div>
+          <div class="svc-btn" data-type="entertainment" onclick="selectService(this,'entertainment')">
+            <div class="s-icon">🎬</div><div class="s-label">Studio</div>
+          </div>
+        </div>
+
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <input type="hidden" id="service_type" value="airport">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Pickup Date *</label>
+              <input type="date" id="pickup_date" required min="">
+            </div>
+            <div class="form-group">
+              <label>Pickup Time *</label>
+              <input type="time" id="pickup_time" required>
+            </div>
+            <div class="form-group full">
+              <label>Pickup Address / Airport *</label>
+              <input type="text" id="pickup_address" placeholder="e.g. LAX Terminal 4, or 123 Wilshire Blvd" required>
+            </div>
+            <div class="form-group full">
+              <label>Drop-off Address *</label>
+              <input type="text" id="dropoff_address" placeholder="e.g. Beverly Hills Hotel, 9641 Sunset Blvd" required>
+            </div>
+            <div class="form-group">
+              <label>Passengers *</label>
+              <select id="passengers" required onchange="updateEstimate()">
+                <option value="1">1 Passenger</option>
+                <option value="2">2 Passengers</option>
+                <option value="3">3 Passengers</option>
+                <option value="4">4 Passengers</option>
+                <option value="5">5 Passengers</option>
+                <option value="6">6 Passengers</option>
+              </select>
+            </div>
+            <div class="form-group" id="flight-group">
+              <label>Flight Number</label>
+              <input type="text" id="flight_number" placeholder="e.g. AA 1234">
+            </div>
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" id="client_name" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="client_phone" placeholder="(310) 555-0100" required>
+            </div>
+            <div class="form-group full">
+              <label>Email Address *</label>
+              <input type="email" id="client_email" placeholder="you@email.com" required>
+            </div>
+            <div class="form-group full">
+              <label>Special Requests</label>
+              <textarea id="special_requests" placeholder="Child seat, extra stops, meet &amp; greet sign, specific music, etc."></textarea>
+            </div>
+          </div>
+
+          <div class="price-estimate">
+            <div>
+              <div class="pe-label">Estimated Fare</div>
+              <div class="pe-note">Final price confirmed at booking</div>
+            </div>
+            <div>
+              <div class="pe-price" id="priceDisplay">$120–$175</div>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Request This Booking
+          </button>
+        </form>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div class="booking-success" id="successView">
+        <div class="success-icon">✅</div>
+        <div style="font-size:14px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Booking Received</div>
+        <div class="success-code" id="successCode">WEC-XXXXXX</div>
+        <div class="success-sub">
+          We've received your booking request and will confirm within 1 hour.<br>
+          A confirmation has been sent to your email.
+        </div>
+        <div class="success-actions">
+          <button onclick="resetForm()" class="btn-secondary" style="border:1px solid rgba(201,168,76,0.4);">Book Another Ride</button>
+          <a href="tel:+13105550100" class="btn-primary">Call to Confirm Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Client Reviews</div>
+  <div class="section-title" style="margin-bottom:48px;">What Clients <span>Say</span></div>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"Mike is the only driver I trust with my team when we have clients in town. Always early, always professional, always in that immaculate Escalade."</div>
+      <div class="testi-name">James R.</div>
+      <div class="testi-role">Managing Director, Century City</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"I've used every car service in LA. Nothing compares. Mike remembered my coffee order on the third booking. That's the kind of detail that sets him apart."</div>
+      <div class="testi-name">Alicia M.</div>
+      <div class="testi-role">Producer, Hollywood</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"LAX pickups used to stress me out. Not anymore. Mike tracks the flight, he's there before I even get my bags, and the Escalade is always perfect."</div>
+      <div class="testi-name">David T.</div>
+      <div class="testi-role">Frequent Traveler, West Hollywood</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Wallace Executive</span>
+      <p>Premium chauffeured transportation serving Los Angeles, Beverly Hills, Santa Monica, Malibu, the San Fernando Valley, and Orange County.</p>
+      <div style="margin-top:20px;">
+        <span class="tcp-badge">🏛️ California TCP Licensed</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#booking">Airport Transfers</a></li>
+        <li><a href="#booking">Corporate Accounts</a></li>
+        <li><a href="#booking">Entertainment Industry</a></li>
+        <li><a href="#booking">Weddings &amp; Events</a></li>
+        <li><a href="#booking">Hourly Service</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+13105550100">(XXX) XXX-XXXX</a></li>
+        <li><a href="mailto:mike@wallaceexecutive.com">mike@wallaceexecutive.com</a></li>
+        <li><a href="#booking">Book Online</a></li>
+        <li><a href="/admin" style="color:#333;">Admin</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Wallace Executive Car Service · Los Angeles, CA · All rights reserved</p>
+    <p>California TCP Licensed · Fully Insured · CPUC Compliant</p>
+  </div>
+</footer>
+
+<script>
+// ── Service type selection ──────────────────────────────────────────────────
+const PRICES = {
+  airport:       '$120–$175',
+  hourly:        '$120–$160 / hr',
+  corporate:     '$800–$1,200',
+  event:         '$600–$1,500',
+  wedding:       '$600–$1,600',
+  entertainment: '$500–$750 / half-day',
+};
+
+let currentService = 'airport';
+
+function selectService(el, type) {
+  document.querySelectorAll('.svc-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('service_type').value = type;
+  currentService = type;
+  updateEstimate();
+  const fg = document.getElementById('flight-group');
+  fg.style.display = type === 'airport' ? 'flex' : 'none';
+}
+
+function updateEstimate() {
+  document.getElementById('priceDisplay').textContent = PRICES[currentService] || 'Call for quote';
+}
+
+// ── Set min date to today ───────────────────────────────────────────────────
+document.getElementById('pickup_date').min = new Date().toISOString().split('T')[0];
+
+// ── Mobile menu ─────────────────────────────────────────────────────────────
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── Form submission ──────────────────────────────────────────────────────────
+async function submitBooking(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+
+  const payload = {
+    service_type:    document.getElementById('service_type').value,
+    pickup_date:     document.getElementById('pickup_date').value,
+    pickup_time:     document.getElementById('pickup_time').value,
+    pickup_address:  document.getElementById('pickup_address').value,
+    dropoff_address: document.getElementById('dropoff_address').value,
+    passengers:      document.getElementById('passengers').value,
+    flight_number:   document.getElementById('flight_number').value,
+    client_name:     document.getElementById('client_name').value,
+    client_email:    document.getElementById('client_email').value,
+    client_phone:    document.getElementById('client_phone').value,
+    special_requests:document.getElementById('special_requests').value,
+    estimated_price: document.getElementById('priceDisplay').textContent,
+  };
+
+  try {
+    const res = await fetch('/api/bookings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('successCode').textContent = data.confirmation_code;
+      document.getElementById('form-view').style.display = 'none';
+      document.getElementById('successView').style.display = 'block';
+    } else {
+      alert('Something went wrong. Please call us directly.');
+      btn.disabled = false;
+      btn.textContent = 'Request This Booking';
+    }
+  } catch {
+    alert('Connection error. Please call us directly.');
+    btn.disabled = false;
+    btn.textContent = 'Request This Booking';
+  }
+}
+
+function resetForm() {
+  document.getElementById('bookingForm').reset();
+  document.getElementById('form-view').style.display = 'block';
+  document.getElementById('successView').style.display = 'none';
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('submitBtn').textContent = 'Request This Booking';
+  updateEstimate();
+}
+
+// ── Scroll animations ────────────────────────────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card,.testi-card,.fleet-card,.about-visual').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
